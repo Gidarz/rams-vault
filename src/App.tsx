@@ -1,16 +1,20 @@
 import { useEffect, lazy, Suspense } from "react";
-import { Routes, Route } from "react-router";
+import { Routes, Route, useLocation } from "react-router";
 import { useAuth } from "@/store/auth.ts";
 import Header from "@/components/Header.tsx";
 import PageLoader from "@/components/PageLoader.tsx";
 
-const Home = lazy(() => import("@/pages/Home.tsx"));
+const Login       = lazy(() => import("@/pages/Login.tsx"));
+const Home        = lazy(() => import("@/pages/Home.tsx"));
 const SorteoDetail = lazy(() => import("@/pages/SorteoDetail.tsx"));
-const MisSorteos = lazy(() => import("@/pages/MisSorteos.tsx"));
+const MisSorteos  = lazy(() => import("@/pages/MisSorteos.tsx"));
 
 export default function App() {
   const init = useAuth((s) => s.init);
   const { blocked, blockReason, blockMessage, dismissBlock } = useAuth();
+  const location = useLocation();
+
+  const isLoginPage = location.pathname === "/";
 
   useEffect(() => {
     let unsub: (() => void) | undefined;
@@ -20,17 +24,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      {!isLoginPage && <Header />}
+
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/sorteo/:id" element={<SorteoDetail />} />
+          <Route path="/"            element={<Login />} />
+          <Route path="/sorteos"     element={<Home />} />
+          <Route path="/sorteo/:id"  element={<SorteoDetail />} />
           <Route path="/mis-sorteos" element={<MisSorteos />} />
         </Routes>
       </Suspense>
-      <footer className="mt-auto py-4 text-center text-xs text-zinc-500 border-t border-zinc-800">
-        Ram's Vault · Hecho con Supabase + GitHub Pages
-      </footer>
+
+      {!isLoginPage && (
+        <footer className="mt-auto py-4 text-center text-xs text-zinc-500 border-t border-zinc-800">
+          Ram's Vault · Hecho con Supabase + GitHub Pages
+        </footer>
+      )}
 
       {blocked && (
         <BlockedModal reason={blockReason} message={blockMessage} onClose={dismissBlock} />
@@ -60,7 +69,7 @@ function BlockedModal({
   message: string | null;
   onClose: () => void;
 }) {
-  const icon = ICONS[reason ?? ""] ?? "🚫";
+  const icon  = ICONS[reason ?? ""]  ?? "🚫";
   const title = TITLES[reason ?? ""] ?? "Acceso bloqueado";
 
   return (
@@ -73,7 +82,8 @@ function BlockedModal({
         </p>
         {reason === "multi_account" && (
           <p className="text-xs text-zinc-500 mb-6 border border-zinc-800 rounded-lg px-4 py-3">
-            Los intentos de crear múltiples cuentas resultan en un <span className="text-rose-400 font-semibold">baneo permanente</span> de la dirección IP.
+            Los intentos de crear múltiples cuentas resultan en un{" "}
+            <span className="text-rose-400 font-semibold">baneo permanente</span> de la dirección IP.
           </p>
         )}
         <button

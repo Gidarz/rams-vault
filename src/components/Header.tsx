@@ -7,14 +7,14 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4">
-        <Link to="/" className="flex items-center gap-2 font-bold text-zinc-100 hover:text-white">
+        <Link to="/sorteos" className="flex items-center gap-2 font-bold text-zinc-100 hover:text-white">
           <span className="text-xl">🎲</span>
           <span>Ram's Vault</span>
         </Link>
 
         <nav className="flex gap-3 text-sm">
           <NavLink
-            to="/"
+            to="/sorteos"
             end
             className={({ isActive }) =>
               isActive ? "text-zinc-100" : "text-zinc-400 hover:text-zinc-200 transition-colors"

@@ -64,6 +64,7 @@ export const useAuth = create<AuthState>((set) => ({
 
   logout: async () => {
     await supabase.auth.signOut();
+    window.location.href = "/rams-vault/";
   },
 
   dismissBlock: () => set({ blocked: false, blockReason: null, blockMessage: null }),

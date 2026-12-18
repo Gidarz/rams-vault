@@ -1,14 +1,22 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { supabase } from "@/lib/supabase.ts";
+import { useAuth } from "@/store/auth.ts";
 import type { Sorteo } from "@/types/index.ts";
 import SorteoCard from "@/components/SorteoCard.tsx";
 
 type WithCount = Sorteo & { _count: number };
 
 export default function Home() {
+  const { user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
   const [sorteos, setSorteos] = useState<WithCount[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!authLoading && !user) { navigate("/", { replace: true }); return; }
+  }, [user, authLoading, navigate]);
 
   useEffect(() => {
     async function load() {
