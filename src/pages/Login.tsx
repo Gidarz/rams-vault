@@ -23,7 +23,13 @@ export default function Login() {
           <span className="login-wordmark">Ram's Vault</span>
         </div>
 
-        {/* Tagline */}
+        {/* Pill de estado */}
+        <div className="login-pill">
+          <span className="login-pill-dot" />
+          Plataforma activa
+        </div>
+
+        {/* Encabezado */}
         <div className="login-header">
           <h1 className="login-title">Accede a tu cuenta</h1>
           <p className="login-subtitle">
@@ -63,8 +69,8 @@ export default function Login() {
       </div>
 
       {/* Volver */}
-      <a href="https://github.com/Gidarz/rams-vault" className="login-back">
-        ← Ver en GitHub
+      <a href="/rams-vault/" className="login-back">
+        ← Volver al inicio
       </a>
     </div>
   );

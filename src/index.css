@@ -109,6 +109,8 @@
 /* ── Login page ─────────────────────────────────────────────────────────────── */
 
 .login-bg {
+  position: relative;
+  overflow: hidden;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -116,25 +118,58 @@
   justify-content: center;
   gap: 1.25rem;
   padding: 2rem 1rem;
-  background: #090B0F;
-  background-image: radial-gradient(
-    ellipse 65% 55% at 50% 48%,
-    rgba(79, 90, 130, 0.09) 0%,
-    transparent 72%
-  );
+  /* Base oscura + dos manchas de color muy suaves en esquinas opuestas */
+  background:
+    radial-gradient(ellipse 70% 60% at 10% 10%,  rgba(23, 32,  51, 0.75) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 90% 90%,  rgba(23, 21,  48, 0.80) 0%, transparent 65%),
+    #07080B;
+}
+
+/* Patrón de puntos con máscara radial */
+.login-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, black 0%, transparent 78%);
+  mask-image:         radial-gradient(ellipse 60% 55% at 50% 50%, black 0%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow suave centrado detrás de la tarjeta */
+.login-bg::after {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 420px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(79, 95, 155, 0.11) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Card */
 .login-card {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 400px;
-  background: #12151B;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 18, 24, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 14px;
   padding: 40px 32px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -164,7 +199,35 @@
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #C8CDDA;
+  background: linear-gradient(150deg, #FFFFFF 0%, #B8BDCA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Pill / badge */
+.login-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 3px 10px 3px 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: #6B7585;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.login-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3D7A5A;
+  box-shadow: 0 0 5px rgba(61, 122, 90, 0.7);
+  flex-shrink: 0;
 }
 
 /* Encabezado */
@@ -172,15 +235,17 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: 4px;
 }
 
 .login-title {
   font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: #F0F2F5;
   line-height: 1.2;
+  background: linear-gradient(150deg, #F5F7FA 0%, #C8CDDA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .login-subtitle {
@@ -213,15 +278,21 @@
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .login-btn-google:hover {
-  background: #F0F2F5;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  background: #F8FAFB;
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-.login-btn-google:active  { background: #E2E5EC; }
+.login-btn-google:active {
+  background: #E8ECEF;
+  transform: translateY(0);
+}
 
 .login-btn-google:focus-visible {
   outline: 2px solid rgba(200, 205, 218, 0.4);
@@ -231,6 +302,7 @@
 .login-btn-google:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
 }
 
 /* Botón Discord — slot futuro */
@@ -249,12 +321,13 @@
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .login-btn-discord:hover {
   background: #4752c4;
-  box-shadow: 0 2px 14px rgba(88, 101, 242, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(88, 101, 242, 0.3);
 }
 
 .login-btn-discord:focus-visible {
@@ -296,8 +369,10 @@
   outline-offset: 1px;
 }
 
-/* Volver */
+/* Volver al inicio */
 .login-back {
+  position: relative;
+  z-index: 1;
   font-size: 0.78rem;
   color: #3A404F;
   text-decoration: none;
