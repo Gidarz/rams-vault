@@ -5,7 +5,7 @@ import { useAuth } from "@/store/auth.ts";
 import type { Sorteo } from "@/types/index.ts";
 
 export default function MisSorteos() {
-  const { user, loginWithDiscord, loading: authLoading } = useAuth();
+  const { user, loginWithGoogle, loading: authLoading } = useAuth();
   const [sorteos, setSorteos] = useState<Sorteo[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -28,10 +28,10 @@ export default function MisSorteos() {
   if (!authLoading && !user) {
     return (
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-4 px-4 py-20">
-        <p className="text-zinc-400">Necesitas conectar tu Discord para ver tus sorteos.</p>
+        <p className="text-zinc-400">Iniciá sesión para ver tus sorteos.</p>
         <button
-          onClick={() => loginWithDiscord()}
-          className="gradient-discord rounded-xl px-6 py-2.5 font-semibold text-white hover:opacity-90 transition-opacity"
+          onClick={() => loginWithGoogle()}
+          className="rounded-xl bg-white px-6 py-2.5 font-semibold text-zinc-900 hover:bg-zinc-100 transition-colors"
         >
           Conectar Discord
         </button>

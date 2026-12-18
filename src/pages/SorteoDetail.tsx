@@ -6,7 +6,7 @@ import type { Sorteo } from "@/types/index.ts";
 
 export default function SorteoDetail() {
   const { id } = useParams<{ id: string }>();
-  const { user, loginWithDiscord } = useAuth();
+  const { user, loginWithGoogle } = useAuth();
 
   const [sorteo, setSorteo] = useState<Sorteo | null>(null);
   const [count, setCount] = useState(0);
@@ -138,10 +138,10 @@ export default function SorteoDetail() {
       <div className="mt-2">
         {!user ? (
           <button
-            onClick={() => loginWithDiscord()}
-            className="gradient-discord flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-white shadow-lg hover:opacity-90 transition-opacity"
+            onClick={() => loginWithGoogle()}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-zinc-900 shadow-lg hover:bg-zinc-100 transition-colors"
           >
-            Conectar Discord para participar
+            Iniciar sesión para participar
           </button>
         ) : inscrito ? (
           <p className="rounded-xl border border-emerald-800 bg-emerald-900/20 px-5 py-3 text-center text-sm font-medium text-emerald-300">
