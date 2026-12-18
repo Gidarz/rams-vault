@@ -179,64 +179,95 @@
   line-height: 1.6;
 }
 
-/* Botón Google */
-.google-btn {
+/* From Uiverse.io by kleenpulse - https://uiverse.io/kleenpulse/dangerous-horse-41
+   MIT License, Copyright (c) kleenpulse (Liquid) */
+.uv-glass-btn {
+  --uv-border-color: linear-gradient(-45deg, #ffae00, #7e03aa, #00fffb);
+  --uv-border-width: 0.125em;
+  --uv-curve-size: 0.5em;
+  --uv-bg: #080312;
+  --uv-color: #afffff;
+
+  color: var(--uv-color);
+  cursor: pointer;
   position: relative;
-  display: flex;
+  isolation: isolate;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   width: 100%;
-  padding: 0.8rem 1.4rem;
-  background: #fff;
-  color: #111;
-  font-size: 0.95rem;
+  padding: 0.72em 1.5em;
+  font-size: 15px;
   font-weight: 600;
-  border: none;
-  border-radius: 14px;
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.04em;
+  border: 0;
+  text-transform: uppercase;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.6);
+  clip-path: polygon(
+    0% var(--uv-curve-size),
+    var(--uv-curve-size) 0,
+    100% 0,
+    100% calc(100% - var(--uv-curve-size)),
+    calc(100% - var(--uv-curve-size)) 100%,
+    0 100%
+  );
+  transition: color 250ms;
 }
 
-.google-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.35);
-}
-
-.google-btn:active {
-  transform: translateY(0);
-}
-
-.google-btn:disabled {
-  opacity: 0.6;
+.uv-glass-btn:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
 }
 
-/* Efecto shimmer sobre el botón */
-.google-btn-shimmer {
+.uv-glass-btn::after,
+.uv-glass-btn::before {
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(255, 255, 255, 0.7) 50%,
-    transparent 60%
+}
+
+.uv-glass-btn::before {
+  background: var(--uv-border-color);
+  background-size: 300% 300%;
+  animation: uv-move-bg 5s ease infinite;
+  z-index: -2;
+}
+
+@keyframes uv-move-bg {
+  0%   { background-position: 31% 0%; }
+  50%  { background-position: 70% 100%; }
+  100% { background-position: 31% 0%; }
+}
+
+.uv-glass-btn::after {
+  background: var(--uv-bg);
+  z-index: -1;
+  clip-path: polygon(
+    var(--uv-border-width) calc(var(--uv-curve-size) + var(--uv-border-width) * 0.5),
+    calc(var(--uv-curve-size) + var(--uv-border-width) * 0.5) var(--uv-border-width),
+    calc(100% - var(--uv-border-width)) var(--uv-border-width),
+    calc(100% - var(--uv-border-width)) calc(100% - calc(var(--uv-curve-size) + var(--uv-border-width) * 0.5)),
+    calc(100% - calc(var(--uv-curve-size) + var(--uv-border-width) * 0.5)) calc(100% - var(--uv-border-width)),
+    var(--uv-border-width) calc(100% - var(--uv-border-width))
   );
-  background-size: 200% 100%;
-  background-position: -200% center;
-  transition: none;
+  transition: clip-path 500ms;
 }
 
-.google-btn:hover .google-btn-shimmer {
-  animation: shimmer 0.6s ease forwards;
+.uv-glass-btn:where(:hover, :focus):not(:disabled)::after {
+  clip-path: polygon(
+    calc(100% - var(--uv-border-width)) calc(100% - calc(var(--uv-curve-size) + var(--uv-border-width) * 0.5)),
+    calc(100% - var(--uv-border-width)) var(--uv-border-width),
+    calc(100% - var(--uv-border-width)) var(--uv-border-width),
+    calc(100% - var(--uv-border-width)) calc(100% - calc(var(--uv-curve-size) + var(--uv-border-width) * 0.5)),
+    calc(100% - calc(var(--uv-curve-size) + var(--uv-border-width) * 0.5)) calc(100% - var(--uv-border-width)),
+    calc(100% - calc(var(--uv-curve-size) + var(--uv-border-width) * 0.5)) calc(100% - var(--uv-border-width))
+  );
+  transition: 200ms;
 }
 
-@keyframes shimmer {
-  from { background-position: -200% center; }
-  to   { background-position: 200% center; }
+.uv-glass-btn:where(:hover, :focus):not(:disabled) {
+  color: #fff;
 }
 
 /* Disclaimer */

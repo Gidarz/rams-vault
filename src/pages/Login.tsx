@@ -34,9 +34,8 @@ export default function Login() {
         <button
           onClick={() => loginWithGoogle()}
           disabled={loading}
-          className="google-btn"
+          className="uv-glass-btn"
         >
-          <span className="google-btn-shimmer" />
           <GoogleIcon />
           <span>Continuar con Google</span>
         </button>
