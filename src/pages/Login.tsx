@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "@/store/auth.ts";
+import PageLoader from "@/components/PageLoader.tsx";
 
 export default function Login() {
   const { user, loading, loginWithGoogle } = useAuth();
@@ -9,6 +10,8 @@ export default function Login() {
   useEffect(() => {
     if (!loading && user) navigate("/sorteos", { replace: true });
   }, [user, loading, navigate]);
+
+  if (loading) return <PageLoader />;
 
   return (
     <div className="login-bg">
