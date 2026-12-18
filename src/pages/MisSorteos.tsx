@@ -28,7 +28,7 @@ export default function MisSorteos() {
   if (!authLoading && !user) {
     return (
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-4 px-4 py-20">
-        <p className="text-zinc-400">Iniciá sesión para ver tus sorteos.</p>
+        <p className="text-zinc-400">Inicia sesión para ver tus sorteos.</p>
         <button
           onClick={() => loginWithGoogle()}
           className="rounded-xl bg-white px-6 py-2.5 font-semibold text-zinc-900 hover:bg-zinc-100 transition-colors"

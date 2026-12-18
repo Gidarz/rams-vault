@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
           blocked: true,
           reason: "vpn_detected",
           message:
-            "Se detectó el uso de VPN o proxy. Desactívalo para acceder.",
+            "Se detectó el uso de VPN o proxy. Desactívalo para continuar.",
         });
       }
     }

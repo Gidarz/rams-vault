@@ -36,7 +36,7 @@ export default function Home() {
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-zinc-100">Sorteos activos</h1>
-        <p className="mt-2 text-zinc-400">Iniciá sesión con Google y participá.</p>
+        <p className="mt-2 text-zinc-400">Inicia sesión con Google y participa.</p>
       </div>
 
       {loading && (
