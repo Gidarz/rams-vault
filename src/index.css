@@ -106,8 +106,336 @@
   .uv-configure-border-2 { animation: none; }
 }
 
-/* ── Login page ─────────────────────────────────────────────────────────────── */
+/* ── Login split-screen ──────────────────────────────────────────────────────── */
 
+/* Root — ocupa todo el viewport */
+.ls-root {
+  display: flex;
+  min-height: 100dvh;
+}
+
+/* ── Columna izquierda ───────────────────────────────────────────────────── */
+.ls-left {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3.5rem 4rem;
+  background:
+    linear-gradient(145deg, #090b10 0%, #162238 100%);
+}
+
+/* Cuadrícula con fade radial */
+.ls-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 40% 50%, black 20%, transparent 85%);
+  mask-image:         radial-gradient(ellipse 85% 80% at 40% 50%, black 20%, transparent 85%);
+  pointer-events: none;
+}
+
+/* Resplandor suave encima de la cuadrícula */
+.ls-left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 42% 52%, rgba(22, 42, 70, 0.55) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Contenido sobre los pseudo-elementos */
+.ls-left-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* Marca hero */
+.ls-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ls-hero-icon {
+  width: 40px;
+  height: 40px;
+  color: #7A8FAF;
+  flex-shrink: 0;
+}
+
+.ls-hero-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #C8CDDA;
+}
+
+/* Copy editorial */
+.ls-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ls-headline {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  color: #F0F3F8;
+}
+
+.ls-byline {
+  font-size: 0.95rem;
+  color: #6E7A8E;
+  line-height: 1.65;
+  max-width: 36ch;
+}
+
+/* Viñetas de confianza */
+.ls-trust {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ls-trust li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.875rem;
+  color: #8B96A8;
+  letter-spacing: 0.01em;
+}
+
+.ls-trust li svg { color: #3D7A5A; margin-top: 1px; }
+
+/* Footer izquierdo */
+.ls-left-footer {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  color: #3A4455;
+}
+
+/* ── Columna derecha ─────────────────────────────────────────────────────── */
+.ls-right {
+  width: 440px;
+  min-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  background: #07080C;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ls-panel {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Marca pequeña en el panel */
+.ls-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ls-brand-icon {
+  width: 20px;
+  height: 20px;
+  color: #6B7585;
+  flex-shrink: 0;
+}
+
+.ls-brand-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #8B92A5;
+}
+
+/* Encabezado del panel */
+.ls-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.ls-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #F0F2F5;
+}
+
+.ls-subtitle {
+  font-size: 0.875rem;
+  color: #8B92A5;
+  line-height: 1.55;
+}
+
+/* Acciones */
+.ls-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Botón Google */
+.ls-btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  background: #FFFFFF;
+  color: #0B0D10;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+
+.ls-btn-google:hover {
+  background: #F4F6F8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+
+.ls-btn-google:active  { background: #E8ECEF; transform: none; }
+
+.ls-btn-google:focus-visible {
+  outline: 2px solid rgba(200,205,218,0.4);
+  outline-offset: 2px;
+}
+
+.ls-btn-google:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* Botón Discord — slot futuro */
+.ls-btn-discord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  background: #5865F2;
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.ls-btn-discord:hover {
+  background: #4752c4;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(88,101,242,0.3);
+}
+
+.ls-btn-discord:focus-visible {
+  outline: 2px solid rgba(88,101,242,0.5);
+  outline-offset: 2px;
+}
+
+/* Separador */
+.ls-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+/* Legal */
+.ls-legal {
+  font-size: 0.75rem;
+  color: #555C6E;
+  line-height: 1.65;
+}
+
+.ls-legal span { color: #8B92A5; }
+
+.ls-link {
+  color: #8B92A5;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.ls-link:hover {
+  color: #C8CDDA;
+  border-bottom-color: rgba(200,205,218,0.35);
+}
+
+.ls-link:focus-visible {
+  outline: 1px solid rgba(200,205,218,0.4);
+  border-radius: 2px;
+  outline-offset: 1px;
+}
+
+/* Volver */
+.ls-back {
+  font-size: 0.78rem;
+  color: #3A404F;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.ls-back:hover { color: #8B92A5; }
+
+/* ── Responsivo: una columna en móvil ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .ls-root { flex-direction: column; }
+
+  .ls-left {
+    padding: 2.5rem 1.75rem 2rem;
+    flex: none;
+  }
+
+  .ls-headline { font-size: 1.75rem; }
+
+  .ls-right {
+    width: 100%;
+    min-width: 0;
+    border-left: none;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 2.5rem 1.75rem 3rem;
+    justify-content: flex-start;
+  }
+
+  .ls-panel { max-width: 100%; }
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .ls-btn-google:hover,
+  .ls-btn-discord:hover { transform: none; }
+}
+
+/* ── Estilos legacy login-bg (mantener por si quedan refs) ───────────────── */
 .login-bg {
   position: relative;
   overflow: hidden;
