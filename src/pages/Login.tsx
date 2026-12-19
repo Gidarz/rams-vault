@@ -88,12 +88,12 @@ export default function Login() {
 
           <p className="ls-legal">
             Al acceder aceptas las{" "}
-            <a href="/ramkohei/reglas" className="ls-link">reglas del vault</a>.
+            <a href="/reglas" className="ls-link">reglas del vault</a>.
             <br />
             <span>Una IP · Una cuenta · Sin VPN.</span>
           </p>
 
-          <a href="/ramkohei/" className="ls-back">← Volver al inicio</a>
+          <a href="/" className="ls-back">← Volver al inicio</a>
 
         </div>
       </div>

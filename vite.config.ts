@@ -3,9 +3,11 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 export default defineConfig({
-  base: "/ramkohei/", // actualizar a "/" cuando esté el dominio ramkohei.app
-  plugins: [react(), tailwindcss()],
+  base: "/",
+  plugins: [react(), tailwindcss(), cloudflare()],
   resolve: {
     alias: { "@": resolve(__dirname, "./src") },
   },
