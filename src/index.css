@@ -225,6 +225,128 @@
   .uv-cube-word          { animation: none; opacity: 0; }
 }
 
+/* ── Pantalla de bloqueo VPN ────────────────────────────────────────────────── */
+
+.vpn-block {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(220, 38, 38, 0.06) 0%, transparent 70%),
+    #07080B;
+  animation: vpn-fadein 0.3s ease both;
+}
+
+@keyframes vpn-fadein {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.vpn-block-card {
+  width: 100%;
+  max-width: 400px;
+  background: #12151B;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 14px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.vpn-block-icon {
+  width: 56px;
+  height: 56px;
+  color: #ef4444;
+  opacity: 0.9;
+  animation: vpn-icon-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes vpn-icon-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50%       { opacity: 1;    transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vpn-block-icon { animation: none; }
+}
+
+.vpn-block-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f87171;
+}
+
+.vpn-block-msg {
+  font-size: 0.875rem;
+  color: #8B92A5;
+  line-height: 1.65;
+}
+
+.vpn-block-rule {
+  font-size: 0.72rem;
+  color: #3A404F;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
+}
+
+.vpn-block-btn {
+  margin-top: 4px;
+  width: 100%;
+  padding: 11px 16px;
+  background: transparent;
+  color: #8B92A5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.vpn-block-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #C8CDDA;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.vpn-block-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vpn-block-checking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vpn-block-checking::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(139, 146, 165, 0.3);
+  border-top-color: #8B92A5;
+  border-radius: 50%;
+  animation: vpn-spin 0.7s linear infinite;
+}
+
+@keyframes vpn-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* ── Login split-screen ──────────────────────────────────────────────────────── */
 
 /* Root — ocupa todo el viewport */
