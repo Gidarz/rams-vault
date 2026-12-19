@@ -26,84 +26,203 @@
   }
 }
 
-/* ── Loader (uiverse) ───────────────────────────────────────────────────────── */
-/* From Uiverse.io by csozidev - https://uiverse.io/csozidev/jolly-termite-4
-   MIT License, Copyright (c) https://codepen.io/AlexWarnes/pen/jXYYKL */
+/* ── Loader: cubo 3D (uiverse) ──────────────────────────────────────────────── */
+/* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/bitter-dragon-32
+   MIT License, Copyright (c) chase2k25 (chandu.exe) */
 
-.uv-loader-screen {
+.uv-cube-screen {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 1;
   min-height: 100dvh;
   background: #090B0F;
+  overflow: hidden;
 }
 
-.uv-loader-inline {
+/* Cuadrícula de puntos en el fondo */
+.uv-cube-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0,0,0,0.6) 1px, transparent 1px);
+  background-size: 15px 15px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.uv-cube-inline {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4rem 0;
 }
 
-.uv-spinner-box {
+.uv-cube-container {
+  --uv-ink:      #000000;
+  --uv-paper:    #ffffff;
+  --uv-accent-1: #00d2ff;
+  --uv-accent-2: #ff00ff;
+  --uv-accent-3: #ffef00;
+  --uv-size:     110px;
+  --uv-half:     55px;
+  --uv-snap:     cubic-bezier(0.85, 0, 0.15, 1);
+
   position: relative;
-  width: 50px;
-  height: 50px;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+  overflow: visible;
 }
 
-.uv-configure-border-1 {
-  width: 50px;
-  height: 50px;
-  padding: 3px;
+.uv-cube-action-rays {
+  position: absolute;
+  width: 300vmax;
+  height: 300vmax;
+  z-index: -1;
+}
+
+/* Escenario: salta y voltea */
+.uv-cube-stage {
+  position: relative;
+  width: var(--uv-size);
+  height: var(--uv-size);
+  transform-style: preserve-3d;
+  animation: uv-stage-jump 4s var(--uv-snap) infinite;
+}
+
+@keyframes uv-stage-jump {
+  0%, 100% { transform: scale(1)   rotateX(-20deg) rotateY(0deg);   }
+  50%       { transform: scale(1.3) rotateX(160deg) rotateY(180deg); }
+}
+
+/* Cubo: gira en dos ejes */
+.uv-cube-body {
   position: absolute;
   inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #fb5b53;
-  animation: uv-clockwise 3s ease-in-out 0s infinite alternate;
+  transform-style: preserve-3d;
+  animation: uv-auto-rotate 8s linear infinite;
 }
 
-.uv-configure-border-2 {
-  width: 50px;
-  height: 50px;
-  padding: 3px;
+@keyframes uv-auto-rotate {
+  to { transform: rotateY(360deg) rotateZ(360deg); }
+}
+
+/* Caras */
+.uv-cube-face {
   position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: rgb(63, 249, 220);
-  transform: rotate(45deg);
-  animation: uv-xclockwise 3s ease-in-out 0s infinite alternate;
-}
-
-.uv-configure-core {
   width: 100%;
   height: 100%;
-  background-color: #090B0F;
+  background: var(--uv-paper);
+  border: 5px solid var(--uv-ink);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: visible;
+  overflow: hidden;
+  box-shadow: 12px 12px 0 var(--uv-ink);
 }
 
-@keyframes uv-clockwise {
-  0%   { transform: rotate(0deg); }
-  25%  { transform: rotate(90deg); }
-  50%  { transform: rotate(180deg); }
-  75%  { transform: rotate(270deg); }
-  100% { transform: rotate(360deg); }
+.uv-face-1 { transform: rotateY(0deg)   translateZ(var(--uv-half)); background: var(--uv-accent-1); }
+.uv-face-2 { transform: rotateY(180deg) translateZ(var(--uv-half)); background: var(--uv-accent-2); }
+.uv-face-3 { transform: rotateY(90deg)  translateZ(var(--uv-half)); background: var(--uv-accent-3); }
+.uv-face-4 { transform: rotateY(-90deg) translateZ(var(--uv-half)); background: var(--uv-paper);    }
+.uv-face-5 { transform: rotateX(90deg)  translateZ(var(--uv-half)); background: #ff5252;             }
+.uv-face-6 { transform: rotateX(-90deg) translateZ(var(--uv-half)); background: #00e676;             }
+
+/* Banda diagonal decorativa en cada cara */
+.uv-cube-face::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 20px;
+  background: var(--uv-ink);
+  transform: rotate(-45deg) translateY(-40px);
+  opacity: 0.2;
 }
 
-@keyframes uv-xclockwise {
-  0%   { transform: rotate(45deg); }
-  25%  { transform: rotate(-45deg); }
-  50%  { transform: rotate(-135deg); }
-  75%  { transform: rotate(-225deg); }
-  100% { transform: rotate(-315deg); }
+.uv-panel-num {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--uv-ink);
+  line-height: 1;
+  transform: skew(-10deg);
+  z-index: 2;
+}
+
+.uv-panel-label {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  background: var(--uv-ink);
+  color: #fff;
+  padding: 2px 8px;
+  margin-top: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+
+/* Flash central */
+.uv-cube-pop-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.uv-cube-word {
+  position: absolute;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--uv-paper);
+  -webkit-text-stroke: 3px var(--uv-ink);
+  text-shadow: 8px 8px 0 var(--uv-accent-2);
+  opacity: 0;
+  white-space: nowrap;
+  animation: uv-comic-flash 4s var(--uv-snap) infinite;
+}
+
+@keyframes uv-comic-flash {
+  0%, 48%, 52%, 100% { opacity: 0; transform: scale(0.5) rotate(-20deg); }
+  50%                 { opacity: 1; transform: scale(1.4) rotate(5deg);   }
+}
+
+/* Sombra en el suelo */
+.uv-cube-shadow {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  translate: -50% 0;
+  width: 150px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: uv-shadow-pulse 4s var(--uv-snap) infinite;
+}
+
+@keyframes uv-shadow-pulse {
+  0%, 100% { scale: 1;   opacity: 0.5; }
+  50%       { scale: 0.4; opacity: 0.1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uv-configure-border-1,
-  .uv-configure-border-2 { animation: none; }
+  .uv-cube-stage,
+  .uv-cube-body,
+  .uv-cube-shadow        { animation: none; }
+  .uv-cube-word          { animation: none; opacity: 0; }
 }
 
 /* ── Login split-screen ──────────────────────────────────────────────────────── */
