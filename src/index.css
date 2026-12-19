@@ -371,28 +371,35 @@
   outline-offset: 3px;
 }
 
-/* Logo de 4 cuadrantes Google */
+/* Logo Google G animado */
 .uv-g-logo {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 24px;
   height: 24px;
   margin-right: 12px;
   flex-shrink: 0;
   position: relative;
   z-index: 1;
-  transition: transform 0.18s ease-out;
 }
 
-.uv-g-btn:hover  .uv-g-logo { transform: rotate(-10deg) scale(1.1); }
-.uv-g-btn:active .uv-g-logo { transform: rotate(10deg) scale(0.9); }
+.uv-g-btn:hover .uv-g-logo {
+  animation: uv-g-spin 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
 
-.uv-g-square { width: 100%; height: 100%; }
-.uv-g-square:nth-child(1) { background: #4285F4; }
-.uv-g-square:nth-child(2) { background: #EA4335; }
-.uv-g-square:nth-child(3) { background: #34A853; }
-.uv-g-square:nth-child(4) { background: #FBBC05; }
+.uv-g-btn:active .uv-g-logo {
+  animation: none;
+  transform: rotate(15deg) scale(0.88);
+  transition: transform 0.08s ease;
+}
+
+@keyframes uv-g-spin {
+  0%   { transform: rotate(0deg)    scale(1);    }
+  40%  { transform: rotate(220deg)  scale(1.25); }
+  70%  { transform: rotate(330deg)  scale(1.1);  }
+  100% { transform: rotate(360deg)  scale(1.1);  }
+}
 
 /* Texto en dos líneas */
 .uv-g-text {
@@ -421,10 +428,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uv-g-btn::before           { animation: none !important; opacity: 0 !important; }
-  .uv-g-btn:hover             { transform: none; }
-  .uv-g-btn:hover .uv-g-logo,
-  .uv-g-btn:hover .uv-g-text  { transform: none; }
+  .uv-g-btn::before                     { animation: none !important; opacity: 0 !important; }
+  .uv-g-btn:hover                       { transform: none; }
+  .uv-g-btn:hover .uv-g-logo            { animation: none; }
+  .uv-g-btn:hover .uv-g-text            { transform: none; }
 }
 
 /* Botón Discord — slot futuro */
