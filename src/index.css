@@ -299,39 +299,133 @@
   gap: 10px;
 }
 
-/* Botón Google */
-.ls-btn-google {
+/* Botón Google — brutalista (From Uiverse.io by 0xnihilism)
+   https://uiverse.io/0xnihilism/fast-cat-82
+   MIT License, Copyright (c) 0xnihilism (0xNihilist) */
+.uv-g-btn {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  padding: 11px 16px;
-  background: #FFFFFF;
-  color: #0B0D10;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: 0.005em;
-  border: none;
-  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
+  width: 100%;
+  height: 58px;
+  background-color: #000;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  border: 2.5px solid #fff;
+  outline: 2.5px solid #000;
+  box-shadow: 6px 6px 0 #4285F4;
+  transition: all 0.1s ease-out;
+  padding: 0 18px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
 }
 
-.ls-btn-google:hover {
-  background: #F4F6F8;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+/* Shimmer */
+.uv-g-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+  z-index: 1;
+  opacity: 0;
+  transition: none;
 }
 
-.ls-btn-google:active  { background: #E8ECEF; transform: none; }
-
-.ls-btn-google:focus-visible {
-  outline: 2px solid rgba(200,205,218,0.4);
-  outline-offset: 2px;
+.uv-g-btn:hover::before {
+  opacity: 1;
+  animation: uv-g-slide 1.8s infinite;
 }
 
-.ls-btn-google:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+@keyframes uv-g-slide {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+.uv-g-btn:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0 #000;
+}
+
+.uv-g-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #4285F4;
+  background-color: #fff;
+  color: #000;
+  border-color: #000;
+}
+
+.uv-g-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 6px 6px 0 #4285F4;
+}
+
+.uv-g-btn:focus-visible {
+  outline: 2px solid rgba(66,133,244,0.6);
+  outline-offset: 3px;
+}
+
+/* Logo de 4 cuadrantes Google */
+.uv-g-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.18s ease-out;
+}
+
+.uv-g-btn:hover  .uv-g-logo { transform: rotate(-10deg) scale(1.1); }
+.uv-g-btn:active .uv-g-logo { transform: rotate(10deg) scale(0.9); }
+
+.uv-g-square { width: 100%; height: 100%; }
+.uv-g-square:nth-child(1) { background: #4285F4; }
+.uv-g-square:nth-child(2) { background: #EA4335; }
+.uv-g-square:nth-child(3) { background: #34A853; }
+.uv-g-square:nth-child(4) { background: #FBBC05; }
+
+/* Texto en dos líneas */
+.uv-g-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.18s ease-out;
+}
+
+.uv-g-btn:hover  .uv-g-text { transform: skew(-5deg); }
+.uv-g-btn:active .uv-g-text { transform: skew(5deg); }
+
+.uv-g-text span:first-child {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.uv-g-text span:last-child {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-g-btn::before           { animation: none !important; opacity: 0 !important; }
+  .uv-g-btn:hover             { transform: none; }
+  .uv-g-btn:hover .uv-g-logo,
+  .uv-g-btn:hover .uv-g-text  { transform: none; }
+}
 
 /* Botón Discord — slot futuro */
 .ls-btn-discord {
