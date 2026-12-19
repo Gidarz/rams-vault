@@ -384,21 +384,29 @@
   z-index: 1;
 }
 
+/* Dos animaciones simultáneas con ritmos distintos:
+   rotación lineal continua + pulso de escala a medio tiempo → movimiento compuesto fluido */
 .uv-g-btn:hover .uv-g-logo {
-  animation: uv-g-spin 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+  animation:
+    uv-g-rotate  0.65s linear        infinite,
+    uv-g-scale   0.325s ease-in-out  infinite;
 }
 
 .uv-g-btn:active .uv-g-logo {
   animation: none;
-  transform: rotate(15deg) scale(0.88);
-  transition: transform 0.08s ease;
+  rotate: 20deg;
+  scale: 0.88;
+  transition: rotate 0.08s ease, scale 0.08s ease;
 }
 
-@keyframes uv-g-spin {
-  0%   { transform: rotate(0deg)    scale(1);    }
-  40%  { transform: rotate(220deg)  scale(1.25); }
-  70%  { transform: rotate(330deg)  scale(1.1);  }
-  100% { transform: rotate(360deg)  scale(1.1);  }
+@keyframes uv-g-rotate {
+  from { rotate: 0deg; }
+  to   { rotate: 360deg; }
+}
+
+@keyframes uv-g-scale {
+  0%, 100% { scale: 1;    }
+  50%       { scale: 1.22; }
 }
 
 /* Texto en dos líneas */
@@ -428,10 +436,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uv-g-btn::before                     { animation: none !important; opacity: 0 !important; }
-  .uv-g-btn:hover                       { transform: none; }
-  .uv-g-btn:hover .uv-g-logo            { animation: none; }
-  .uv-g-btn:hover .uv-g-text            { transform: none; }
+  .uv-g-btn::before          { animation: none !important; opacity: 0 !important; }
+  .uv-g-btn:hover            { transform: none; }
+  .uv-g-btn:hover .uv-g-logo { animation: none !important; }
+  .uv-g-btn:hover .uv-g-text { transform: none; }
 }
 
 /* Botón Discord — slot futuro */
