@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "@/store/auth.ts";
-import { supabase } from "@/lib/supabase.ts";
 import PageLoader from "@/components/PageLoader.tsx";
 
 type VpnStatus = "checking" | "clean" | "blocked" | "retrying";
@@ -15,18 +14,40 @@ export default function Login() {
     if (!loading && user) navigate("/sorteos", { replace: true });
   }, [user, loading, navigate]);
 
+  // Chequeo en mount + polling cada 8s mientras está en la página
   useEffect(() => {
-    checkVPN().then(setVpn);
+    let cancelled = false;
+
+    async function run() {
+      const result = await checkVPN();
+      if (!cancelled) setVpn(result);
+    }
+
+    run();
+    const timer = setInterval(run, 8000);
+    return () => { cancelled = true; clearInterval(timer); };
   }, []);
 
   async function checkVPN(): Promise<VpnStatus> {
     try {
-      const { data, error } = await supabase.functions.invoke("check-vpn");
-      if (error || !data) return "clean"; // fail-open
+      // fetch directo para que los headers de IP lleguen correctamente
+      const res = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/check-vpn`,
+        { headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}` } }
+      );
+      if (!res.ok) return "clean";
+      const data = await res.json();
       return data.isVPN ? "blocked" : "clean";
     } catch {
-      return "clean";
+      return "clean"; // fail-open: si la función no responde, no bloqueamos
     }
+  }
+
+  async function handleLogin() {
+    // Verificación de último momento antes de abrir Google OAuth
+    const status = await checkVPN();
+    if (status === "blocked") { setVpn("blocked"); return; }
+    loginWithGoogle();
   }
 
   async function retry() {
@@ -78,7 +99,7 @@ export default function Login() {
             <p className="ls-subtitle">Sorteos exclusivos para una comunidad sin trampa.</p>
           </div>
           <div className="ls-actions">
-            <button onClick={() => loginWithGoogle()} disabled={loading} className="uv-g-btn">
+            <button onClick={handleLogin} disabled={loading} className="uv-g-btn">
               <div className="uv-g-logo"><GoogleGIcon /></div>
               <div className="uv-g-text">
                 <span>Continuar con</span>
