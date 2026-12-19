@@ -22,7 +22,7 @@ export default function Login() {
 
           <div className="ls-mark">
             <VaultIcon className="ls-hero-icon" />
-            <span className="ls-hero-name">Ram's Vault</span>
+            <span className="ls-hero-name">Ramkohei</span>
           </div>
 
           <div className="ls-copy">
@@ -43,7 +43,7 @@ export default function Login() {
 
         </div>
 
-        <p className="ls-left-footer">© 2025 Ram's Vault</p>
+        <p className="ls-left-footer">© 2025 Ramkohei</p>
       </div>
 
       {/* ── Columna derecha: panel de acceso ── */}
@@ -52,7 +52,7 @@ export default function Login() {
 
           <div className="ls-brand">
             <VaultIcon className="ls-brand-icon" />
-            <span className="ls-brand-name">Ram's Vault</span>
+            <span className="ls-brand-name">Ramkohei</span>
           </div>
 
           <div className="ls-header">
@@ -88,12 +88,12 @@ export default function Login() {
 
           <p className="ls-legal">
             Al acceder aceptas las{" "}
-            <a href="/rams-vault/reglas" className="ls-link">reglas del vault</a>.
+            <a href="/ramkohei/reglas" className="ls-link">reglas del vault</a>.
             <br />
             <span>Una IP · Una cuenta · Sin VPN.</span>
           </p>
 
-          <a href="/rams-vault/" className="ls-back">← Volver al inicio</a>
+          <a href="/ramkohei/" className="ls-back">← Volver al inicio</a>
 
         </div>
       </div>

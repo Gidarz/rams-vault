@@ -5,7 +5,7 @@ const FACES = [
   { num: "01", label: "Vault",   cls: "uv-face-1" },
   { num: "02", label: "Sorteo",  cls: "uv-face-2" },
   { num: "03", label: "Suerte",  cls: "uv-face-3" },
-  { num: "04", label: "Ram's",   cls: "uv-face-4" },
+  { num: "04", label: "Kohei",   cls: "uv-face-4" },
   { num: "05", label: "¡Gana!",  cls: "uv-face-5" },
   { num: "06", label: "Acceso",  cls: "uv-face-6" },
 ] as const;
@@ -17,7 +17,7 @@ export default function PageLoader({ fullscreen = true }: { fullscreen?: boolean
         <div className="uv-cube-action-rays" />
 
         <div className="uv-cube-pop-burst">
-          <div className="uv-cube-word">VAULT!</div>
+          <div className="uv-cube-word">RAM!</div>
         </div>
 
         <div className="uv-cube-stage">

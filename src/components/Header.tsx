@@ -9,7 +9,7 @@ export default function Header() {
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4">
         <Link to="/sorteos" className="flex items-center gap-2 font-bold text-zinc-100 hover:text-white">
           <span className="text-xl">🎲</span>
-          <span>Ram's Vault</span>
+          <span>Ramkohei</span>
         </Link>
 
         <nav className="flex gap-3 text-sm">

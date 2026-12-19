@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
 
 export default defineConfig({
-  base: "/rams-vault/", // nombre del repo en GitHub
+  base: "/ramkohei/", // actualizar a "/" cuando esté el dominio ramkohei.app
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { "@": resolve(__dirname, "./src") },

@@ -52,7 +52,7 @@ export const useAuth = create<AuthState>((set) => ({
   },
 
   loginWithGoogle: async () => {
-    const redirectTo = `${window.location.origin}/rams-vault/`;
+    const redirectTo = `${window.location.origin}/ramkohei/`;
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -64,7 +64,7 @@ export const useAuth = create<AuthState>((set) => ({
 
   logout: async () => {
     await supabase.auth.signOut();
-    window.location.href = "/rams-vault/";
+    window.location.href = "/ramkohei/";
   },
 
   dismissBlock: () => set({ blocked: false, blockReason: null, blockMessage: null }),
