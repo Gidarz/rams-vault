@@ -475,7 +475,7 @@
 .ls-tape-scroll {
   display: flex;
   width: max-content;
-  animation: ls-tape-anim 14s linear infinite;
+  animation: ls-tape-anim 60s linear infinite;
 }
 
 .ls-tape-scroll span { padding-right: 0.5rem; }
@@ -502,7 +502,8 @@
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.65);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.9);
 }
 
 .ls-copy { display: flex; flex-direction: column; gap: 1rem; }
@@ -523,9 +524,10 @@
 
 .ls-byline {
   font-size: 0.875rem;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.72);
   line-height: 1.65;
   max-width: 36ch;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.95);
 }
 
 .ls-trust { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -536,9 +538,10 @@
   gap: 9px;
   font-family: "Courier New", monospace;
   font-size: 0.72rem;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.75);
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.95);
 }
 
 .ls-trust li svg { color: var(--ls-accent); margin-top: 1px; flex-shrink: 0; }
@@ -576,7 +579,8 @@
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.5);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.9);
 }
 
 /* ── Columna derecha: panel de papel ——————————————————─ */
