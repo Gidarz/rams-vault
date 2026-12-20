@@ -74,11 +74,10 @@ export default function Login() {
       {/* ── Columna izquierda ── */}
       <div className="ls-left">
         <KatakanaGrid />
-        <div className="ls-geo-orb" aria-hidden="true" />
         <div className="ls-tape" aria-hidden="true">
           <div className="ls-tape-scroll">
-            <span>RAMKOHEI // SORTEOS EXCLUSIVOS // UNA CUENTA // SIN TRAMPA // </span>
-            <span>RAMKOHEI // SORTEOS EXCLUSIVOS // UNA CUENTA // SIN TRAMPA // </span>
+            <span>hecho con IA pero con amor :v // 一つのアカウント // built different // sorteos sin trampa // ガチです // no cheating allowed // para los que juegan limpio // 無料で参加 // only real ones // un sorteo al mes // 公平なくじ // zero VPN policy // serio pero con onda // keep it real // 誠実に // ¿y si ganas? // enter at your own risk // sin bots ni VPN // 毎月のプレゼント // made with love (and code) // una oportunidad real // ヴォールト // 100% legit // un vault bien cerrado // fair is fair // con mucho café ☕ // 正直なシステム // no bots welcome // el azar es justo // 参加してみて // one shot one chance // </span>
+            <span>hecho con IA pero con amor :v // 一つのアカウント // built different // sorteos sin trampa // ガチです // no cheating allowed // para los que juegan limpio // 無料で参加 // only real ones // un sorteo al mes // 公平なくじ // zero VPN policy // serio pero con onda // keep it real // 誠実に // ¿y si ganas? // enter at your own risk // sin bots ni VPN // 毎月のプレゼント // made with love (and code) // una oportunidad real // ヴォールト // 100% legit // un vault bien cerrado // fair is fair // con mucho café ☕ // 正直なシステム // no bots welcome // el azar es justo // 参加してみて // one shot one chance // </span>
           </div>
         </div>
         <div className="ls-left-body">
