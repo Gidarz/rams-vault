@@ -72,6 +72,13 @@ export default function Login() {
 
       {/* ── Columna izquierda ── */}
       <div className="ls-left">
+        <div className="ls-geo-orb" aria-hidden="true" />
+        <div className="ls-tape" aria-hidden="true">
+          <div className="ls-tape-scroll">
+            <span>RAMKOHEI // SORTEOS EXCLUSIVOS // UNA CUENTA // SIN TRAMPA // </span>
+            <span>RAMKOHEI // SORTEOS EXCLUSIVOS // UNA CUENTA // SIN TRAMPA // </span>
+          </div>
+        </div>
         <div className="ls-left-body">
           <div className="ls-mark">
             <VaultIcon className="ls-hero-icon" />
@@ -92,7 +99,10 @@ export default function Login() {
             <li><CheckIcon />Registro auditable</li>
           </ul>
         </div>
-        <p className="ls-left-footer">© 2025 Ramkohei</p>
+        <div className="ls-left-footer">
+          <div className="ls-barcode" aria-hidden="true" />
+          <span>© 2025 Ramkohei · VOL. 01</span>
+        </div>
       </div>
 
       {/* ── Columna derecha ── */}
