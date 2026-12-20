@@ -491,6 +491,12 @@
   display: flex;
   flex-direction: column;
   gap: 2.75rem;
+  padding: 2rem 2.25rem 2rem 2.5rem;
+  margin: -2rem -2.25rem -2rem -2.5rem;
+  background: radial-gradient(ellipse 90% 85% at 48% 50%, rgba(0,0,0,0.72) 55%, transparent 100%);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border-radius: 2px;
 }
 
 .ls-mark { display: flex; align-items: center; gap: 12px; }
@@ -524,9 +530,9 @@
 }
 
 .ls-byline {
-  font-size: 0.9rem;
-  color: rgba(255,255,255,0.88);
-  line-height: 1.65;
+  font-size: 0.95rem;
+  color: #f0f0f0;
+  line-height: 1.72;
   max-width: 36ch;
   text-shadow: 0 0 16px rgba(0,0,0,1), 0 1px 4px rgba(0,0,0,1);
 }
@@ -538,11 +544,12 @@
   align-items: flex-start;
   gap: 9px;
   font-family: "Courier New", monospace;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: rgba(255,255,255,0.9);
+  color: #f0f0f0;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  line-height: 1.6;
   text-shadow: 0 0 16px rgba(0,0,0,1), 0 1px 4px rgba(0,0,0,1);
 }
 
