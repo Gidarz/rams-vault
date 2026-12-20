@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { useAuth } from "@/store/auth.ts";
 import { getFingerprint } from "@/lib/fingerprint.ts";
 import PageLoader from "@/components/PageLoader.tsx";
+import KatakanaGrid from "@/components/KatakanaGrid.tsx";
 
 type VpnStatus = "checking" | "clean" | "blocked" | "retrying";
 
@@ -72,6 +73,7 @@ export default function Login() {
 
       {/* ── Columna izquierda ── */}
       <div className="ls-left">
+        <KatakanaGrid />
         <div className="ls-geo-orb" aria-hidden="true" />
         <div className="ls-tape" aria-hidden="true">
           <div className="ls-tape-scroll">

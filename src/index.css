@@ -382,17 +382,76 @@
   z-index: 0;
 }
 
-.ls-left::after {
-  content: "";
+/* ls-left::after removed — replaced by KatakanaGrid component */
+
+/* ── Neo Tokyo Katakana Grid ——————————————————————————
+   From Uiverse.io by solowzrd - https://uiverse.io/solowzrd/wet-lionfish-63
+   MIT License, Copyright (c) solowzrd (solowzrd) — colors adapted to chaos palette */
+
+.uv-jp-wrap {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(204,255,0,0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(204,255,0,0.07) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
+  overflow: hidden;
   z-index: 0;
+  pointer-events: none;
 }
+
+.uv-jp-matrix {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  grid-auto-rows: 34px;
+  font-size: 22px;
+  color: rgba(204, 255, 0, 0.14);
+  font-family: "Courier New", Courier, monospace;
+  align-content: start;
+  user-select: none;
+}
+
+.uv-jp-matrix > span {
+  text-align: center;
+  line-height: 1;
+  text-shadow: 0 0 5px rgba(204, 255, 0, 0.18);
+  transition: color 0.5s, text-shadow 0.5s;
+}
+
+.uv-jp-matrix > span:nth-child(19n+2)  { animation: uv-jp-pulse 3.5s ease-in-out infinite 0.2s; }
+.uv-jp-matrix > span:nth-child(29n+1)  { animation: uv-jp-pulse 4.1s ease-in-out infinite 0.7s; }
+.uv-jp-matrix > span:nth-child(11n)    { color: rgba(204,255,0,0.3); animation: uv-jp-pulse 2.9s ease-in-out infinite 1.1s; }
+.uv-jp-matrix > span:nth-child(37n+10) { animation: uv-jp-pulse 5.3s ease-in-out infinite 1.5s; }
+.uv-jp-matrix > span:nth-child(41n+1)  { animation: uv-jp-pulse 3.9s ease-in-out infinite 0.4s; }
+.uv-jp-matrix > span:nth-child(17n+9)  { animation: uv-jp-pulse 2.8s ease-in-out infinite 0.9s; }
+.uv-jp-matrix > span:nth-child(23n+18) { animation: uv-jp-pulse 4.3s ease-in-out infinite 1.3s; }
+.uv-jp-matrix > span:nth-child(31n+4)  { animation: uv-jp-pulse 5.6s ease-in-out infinite 0.1s; }
+.uv-jp-matrix > span:nth-child(43n+20) { animation: uv-jp-pulse 3.6s ease-in-out infinite 1.8s; }
+.uv-jp-matrix > span:nth-child(13n+6)  { animation: uv-jp-pulse 3.2s ease-in-out infinite 1.2s; }
+.uv-jp-matrix > span:nth-child(53n+5)  { animation: uv-jp-pulse 4.9s ease-in-out infinite 0.5s; }
+.uv-jp-matrix > span:nth-child(47n+15) { animation: uv-jp-pulse 5.9s ease-in-out infinite 1.0s; }
+
+@keyframes uv-jp-pulse {
+  0%, 100% {
+    color: rgba(204, 255, 0, 0.14);
+    text-shadow: 0 0 5px rgba(204, 255, 0, 0.18);
+  }
+  30% {
+    color: rgba(204, 255, 0, 0.9);
+    text-shadow: 0 0 10px rgba(204, 255, 0, 1), 0 0 15px rgba(204, 255, 0, 1);
+  }
+  50% {
+    color: rgba(255, 0, 127, 1);
+    text-shadow: 0 0 10px rgba(255, 0, 127, 1), 0 0 15px rgba(255, 0, 127, 1);
+  }
+  70% {
+    color: #ffffff;
+    text-shadow: 0 0 10px #fff, 0 0 15px #fff, 0 0 20px #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-jp-matrix > span { animation: none !important; }
+}
+
 
 .ls-geo-orb {
   position: absolute;
