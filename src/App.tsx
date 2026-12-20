@@ -37,7 +37,7 @@ export default function App() {
 
       {!isLoginPage && (
         <footer className="mt-auto py-4 text-center text-xs text-zinc-500 border-t border-zinc-800">
-          Ramkohei · Hecho con Supabase + Cloudflare Pages
+          © 2026 Ramkohei · Hecho con Supabase + Cloudflare Pages
         </footer>
       )}
 

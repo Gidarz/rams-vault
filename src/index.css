@@ -403,7 +403,7 @@
   grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
   grid-auto-rows: 38px;
   font-size: 26px;
-  color: rgba(204, 255, 0, 0.28);
+  color: rgba(204, 255, 0, 0.16);
   font-family: "Courier New", Courier, monospace;
   user-select: none;
 }
@@ -411,7 +411,7 @@
 .uv-jp-matrix > span {
   text-align: center;
   line-height: 1;
-  text-shadow: 0 0 6px rgba(204, 255, 0, 0.3);
+  text-shadow: 0 0 4px rgba(204, 255, 0, 0.18);
   transition: color 0.5s, text-shadow 0.5s;
 }
 
@@ -431,7 +431,7 @@
 @keyframes uv-jp-pulse {
   0%, 100% {
     color: rgba(204, 255, 0, 0.14);
-    text-shadow: 0 0 6px rgba(204, 255, 0, 0.3);
+    text-shadow: 0 0 4px rgba(204, 255, 0, 0.18);
   }
   30% {
     color: rgba(204, 255, 0, 0.9);
@@ -518,8 +518,8 @@
   text-transform: uppercase;
   mix-blend-mode: normal;
   text-shadow:
-    4px 4px 0 #ff007f,
-    -2px -2px 0 #00ffff;
+    2px 2px 0 rgba(255,0,127,0.75),
+    -1px -1px 0 rgba(0,255,255,0.6);
 }
 
 .ls-byline {
@@ -646,7 +646,7 @@
   color: #ccff00;
   font-family: inherit;
   font-weight: 700;
-  border: 2.5px solid #ccff00;
+  border: 2.5px solid rgba(255,255,255,0.75);
   outline: 2.5px solid #000;
   box-shadow: 6px 6px 0 #ff007f;
   transition: all 0.1s ease-out;
@@ -687,7 +687,7 @@
   box-shadow: 0 0 0 #ff007f;
   background-color: #ccff00;
   color: #000;
-  border-color: #000;
+  border-color: rgba(255,255,255,0.75);
 }
 
 .uv-g-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: 6px 6px 0 #ff007f; }
@@ -758,7 +758,7 @@
 .ls-legal {
   font-family: "Courier New", monospace;
   font-size: 0.7rem;
-  color: rgba(204,255,0,0.45);
+  color: rgba(204,255,0,0.26);
   line-height: 1.65;
 }
 
