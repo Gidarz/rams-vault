@@ -459,17 +459,18 @@
   background: var(--ls-accent);
   color: #fff;
   transform: rotate(-8deg);
-  padding: 6px 0;
+  padding: 3px 0;
   font-family: "Courier New", monospace;
-  font-size: 0.65rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   white-space: nowrap;
   z-index: 10;
   display: flex;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
   pointer-events: none;
+  opacity: 0.65;
 }
 
 .ls-tape-scroll {
@@ -523,11 +524,11 @@
 }
 
 .ls-byline {
-  font-size: 0.875rem;
-  color: rgba(255,255,255,0.72);
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.88);
   line-height: 1.65;
   max-width: 36ch;
-  text-shadow: 0 1px 10px rgba(0,0,0,0.95);
+  text-shadow: 0 0 16px rgba(0,0,0,1), 0 1px 4px rgba(0,0,0,1);
 }
 
 .ls-trust { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -537,11 +538,12 @@
   align-items: flex-start;
   gap: 9px;
   font-family: "Courier New", monospace;
-  font-size: 0.72rem;
-  color: rgba(255,255,255,0.75);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.95);
+  text-shadow: 0 0 16px rgba(0,0,0,1), 0 1px 4px rgba(0,0,0,1);
 }
 
 .ls-trust li svg { color: var(--ls-accent); margin-top: 1px; flex-shrink: 0; }
