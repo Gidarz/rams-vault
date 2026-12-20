@@ -102,7 +102,7 @@ export default function Login() {
         </div>
         <div className="ls-left-footer">
           <div className="ls-barcode" aria-hidden="true" />
-          <span>© 2025 Ramkohei · VOL. 01</span>
+          <span>© 2026 Ramkohei · VOL. 01</span>
         </div>
       </div>
 
