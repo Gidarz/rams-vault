@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase.ts";
+import { getFingerprint } from "@/lib/fingerprint.ts";
 
 type BlockReason = "vpn_detected" | "multi_account" | "ip_banned" | null;
 
@@ -105,8 +106,10 @@ async function onSignIn(
 
 async function verifyIP(session: Session, set: (s: Partial<AuthState>) => void) {
   try {
+    const fingerprint = await getFingerprint().catch(() => null);
     const { data, error } = await supabase.functions.invoke("verify-ip", {
       headers: { Authorization: `Bearer ${session.access_token}` },
+      body: { fingerprint },
     });
 
     if (error) return; // fail-open

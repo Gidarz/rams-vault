@@ -49,15 +49,19 @@ export default function App() {
 }
 
 const ICONS: Record<string, string> = {
-  vpn_detected: "🚫",
+  vpn_detected:  "🚫",
   multi_account: "⚠️",
-  ip_banned: "🔨",
+  ip_banned:     "🔨",
+  device_banned: "🔨",
+  ip_rotation:   "⚠️",
 };
 
 const TITLES: Record<string, string> = {
-  vpn_detected: "VPN detectada",
+  vpn_detected:  "VPN detectada",
   multi_account: "Múltiples cuentas detectadas",
-  ip_banned: "Acceso bloqueado",
+  ip_banned:     "Acceso bloqueado",
+  device_banned: "Dispositivo bloqueado",
+  ip_rotation:   "Actividad sospechosa detectada",
 };
 
 function BlockedModal({

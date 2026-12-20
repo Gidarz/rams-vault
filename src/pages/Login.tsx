@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "@/store/auth.ts";
+import { getFingerprint } from "@/lib/fingerprint.ts";
 import PageLoader from "@/components/PageLoader.tsx";
 
 type VpnStatus = "checking" | "clean" | "blocked" | "retrying";
@@ -30,16 +31,23 @@ export default function Login() {
 
   async function checkVPN(): Promise<VpnStatus> {
     try {
-      // fetch directo para que los headers de IP lleguen correctamente
+      const fingerprint = await getFingerprint().catch(() => null);
       const res = await fetch(
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/check-vpn`,
-        { headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}` } }
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ fingerprint }),
+        }
       );
       if (!res.ok) return "clean";
       const data = await res.json();
-      return data.isVPN ? "blocked" : "clean";
+      return data.blocked ? "blocked" : "clean";
     } catch {
-      return "clean"; // fail-open: si la función no responde, no bloqueamos
+      return "clean";
     }
   }
 
