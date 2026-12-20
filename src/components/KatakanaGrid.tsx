@@ -2,7 +2,8 @@
    MIT License, Copyright (c) solowzrd (solowzrd✨) */
 
 const CHARS = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ";
-const GRID  = Array.from({ length: 9 }, () => CHARS).join("").slice(0, 630);
+// ~5000 chars — suficiente para llenar cualquier pantalla a 34px/celda
+const GRID  = Array.from({ length: 72 }, () => CHARS).join("");
 
 export default function KatakanaGrid() {
   return (
